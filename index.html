@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omar Samater Secondary School</title>
+<style>
+:root { --blue:#1450d8; --navy:#1f2a44; --green:#17a34a; --red:#dc2626; --amber:#f59e0b; --bg:#f3f5fa; --card:#ffffff; --text:#1f2937; --muted:#6b7280; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #dfe5ef; color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 0; }
+.phone { width: 390px; max-width: 100%; height: 780px; background: var(--bg); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.2); position: relative; }
+.screen { display: none; flex: 1; flex-direction: column; overflow-y: auto; padding-bottom: 70px; }
+.screen.active { display: flex; }
+.topbar { background: var(--card); padding: 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 2; }
+.topbar h2 { font-size: 17px; flex: 1; text-align: center; }
+.back { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--navy); width: 28px; }
+.content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.btn { background: var(--blue); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+.btn:hover { opacity: .92; }
+input, select { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; background: #fff; }
+label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+.login { padding: 30px 24px; align-items: stretch; }
+.logo { text-align: center; }
+.logo .badge { width: 74px; height: 74px; margin: 0 auto 8px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; }
+.logo h1 { font-size: 16px; color: var(--navy); }
+.logo p { font-size: 12px; color: var(--muted); }
+.err { color: var(--red); font-size: 13px; min-height: 18px; text-align: center; }
+.hero { background: var(--blue); color: #fff; border-radius: 14px; padding: 16px; }
+.hero .name { font-size: 20px; font-weight: 700; }
+.hero small { opacity: .85; font-size: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3,1fr); background: var(--blue); color: #fff; border-radius: 14px; padding: 14px 0; text-align: center; }
+.stats b { font-size: 20px; display: block; }
+.stats span { font-size: 11px; opacity: .9; }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.tile { background: var(--card); border-radius: 12px; padding: 12px 6px; text-align: center; font-size: 12px; cursor: pointer; border: none; color: var(--text); }
+.tile .ic { font-size: 22px; margin-bottom: 4px; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f1f4; font-size: 14px; }
+.row:last-child { border-bottom: none; }
+.grade-A { color: var(--green); font-weight: 700; }
+.tabs { display: flex; background: #e9edf5; border-radius: 10px; padding: 4px; }
+.tabs button { flex: 1; border: none; background: none; padding: 8px; border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--muted); }
+.tabs button.on { background: #fff; color: var(--blue); font-weight: 600; }
+.ring { width: 170px; height: 170px; border-radius: 50%; margin: 10px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--green) var(--p), #e5e7eb 0); position: relative; }
+.ring::before { content: ""; position: absolute; inset: 18px; background: #fff; border-radius: 50%; }
+.ring div { position: relative; text-align: center; }
+.ring b { font-size: 30px; }
+.legend { display: flex; justify-content: space-around; font-size: 12px; text-align: center; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.cal { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; text-align: center; font-size: 13px; }
+.cal .h { color: var(--muted); font-size: 11px; }
+.cal div.d { padding: 7px 0; border-radius: 50%; }
+.cal .p { border: 2px solid var(--green); color: var(--green); }
+.cal .a { background: var(--red); color: #fff; }
+.cal .l { border: 2px solid var(--amber); color: var(--amber); }
+.cal .off { color: #cbd5e1; }
+.mark-input { width: 70px; text-align: center; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; background: #cbd5e1; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #fff; }
+.nav { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 8px 0 12px; border-top: 1px solid #e5e7eb; }
+.nav button { background: none; border: none; font-size: 11px; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.nav button.on { color: var(--blue); font-weight: 600; }
+.nav .ic { font-size: 18px; }
+.toast { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; }
+
+.adm-tabs{display:flex;background:#e9edf5;border-radius:10px;padding:4px}
+.adm-tabs button{flex:1;border:none;background:none;padding:8px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--muted)}
+.adm-tabs button.on{background:#fff;color:var(--blue);font-weight:600}
+.pane{display:none;flex-direction:column;gap:12px}
+.pane.on{display:flex}
+.stu{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f1f4;font-size:14px}
+.stu small{color:var(--muted);font-size:11px;display:block}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:5px 7px;font-size:11px;cursor:pointer}
+.seg button.sel-p{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button.sel-a{background:var(--red);color:#fff;border-color:var(--red)}
+.seg button.sel-l{background:var(--amber);color:#fff;border-color:var(--amber)}
+.fld{display:flex;flex-direction:column;gap:4px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1450d8">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="phone">
+
+  <!-- 1. LOGIN -->
+  <section class="screen login active" id="s-login">
+    <div class="logo" style="margin-top:20px">
+      <img src="icons/icon-192.png" alt="Omar Samater Secondary School logo" style="width:96px;height:96px;margin:0 auto 8px;display:block;border-radius:50%;object-fit:cover">
+      <h1>OMAR SAMATER</h1>
+      <p>SECONDARY SCHOOL</p>
+    </div>
+    <h2 style="text-align:center;margin-top:24px;color:var(--navy)">Student Login</h2>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:16px">Enter your credentials</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><label>Student Code</label><input id="code" value="STD2025001"></div>
+      <div><label>Password</label><input id="pass" type="password" value="password"></div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn" onclick="login()">Login</button>
+      <p style="text-align:right;font-size:12px"><a href="#" onclick="toast('Please contact the school office');return false;" style="color:var(--blue)">Forgot Password?</a></p>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:auto">Need help? <a href="#" onclick="toast('Contact the school office');return false;" style="color:var(--blue)">Contact school office</a></p>
+  </section>
+
+  <!-- 2. DASHBOARD -->
+  <section class="screen" id="s-home">
+    <div class="topbar"><span style="font-size:20px">&#9776;</span><h2>Dashboard</h2><span style="font-size:18px" onclick="toast('No new notifications')">&#128276;</span></div>
+    <div class="content">
+      <div class="hero">
+        <small>Welcome,</small>
+        <div class="name">Ahmed Mohamed</div>
+        <small>STD2025001 | Grade 10 - A</small>
+      </div>
+      <div class="stats"><div><b>85%</b><span>Average</span></div><div><b>1st</b><span>Position in Class</span></div><div><b>95%</b><span>Attendance</span></div></div>
+      <div><strong style="font-size:14px">Quick Access</strong></div>
+      <div class="grid">
+        <button class="tile" onclick="go('results')"><div class="ic">&#128202;</div>Exam Results</button>
+        <button class="tile" onclick="go('attendance')"><div class="ic">&#128100;</div>Attendance</button>
+        <button class="tile" onclick="toast('Time table coming soon')"><div class="ic">&#128197;</div>Time Table</button>
+        <button class="tile" onclick="toast('Fees: contact the school office')"><div class="ic">&#128176;</div>Fees</button>
+        <button class="tile" onclick="toast('No pending assignments')"><div class="ic">&#128221;</div>Assignments</button>
+        <button class="tile" onclick="toast('No new notices')"><div class="ic">&#128227;</div>Notice Board</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><strong>Recent Notices</strong><a href="#" onclick="toast('No new notices');return false;" style="color:var(--blue);font-size:12px">View All</a></div>
+        <div style="margin-top:10px;font-size:14px">Mid Term Exam Result Published</div>
+        <div style="font-size:12px;color:var(--muted)">20 May 2024</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="on" onclick="go('home')"><span class="ic">&#127968;</span>Home</button>
+      <button onclick="go('results')"><span class="ic">&#128202;</span>Results</button>
+      <button onclick="go('attendance')"><span class="ic">&#128197;</span>Attendance</button>
+      <button onclick="go('profile')"><span class="ic">&#128100;</span>Profile</button>
+    </nav>
+  </section>
+
+  <!-- 3. EXAM RESULTS -->
+  <section class="screen" id="s-results">
+    <div class="topbar"><button class="back" onclick="go('home')">&larr;</button><h2>Exam Results</h2><span></span></div>
+    <div class="content">
+      <div class="card">
+        <strong>Mid Term Examination 2024</strong>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Grade 10 - A &middot; Total Marks: 500</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted)">Obtained Marks</div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:22px;color:var(--blue)">425</b><b style="color:var(--green)">(85%)</b></div>
+      </div>
+      <div class="card">
+        <div class="row" style="font-weight:600;color:var(--muted);font-size:12px"><span style="flex:2">Subject</span><span style="flex:1;text-align:center">Full</span><span style="flex:1;text-align:center">Obtained</span><span style="flex:1;text-align:right">Grade</span></div>
+        <div class="row"><span style="flex:2">English</span><span style="flex:1;text-align:center">100</span><span style="flex:1;text-align:center">85</span><span class="grade-A" style="flex:1;text-align:right">A</span></div>
+        <div class="row"><span style="flex:2">Mathematics</span><span style="flex:1;text-align:center">100</span><span style="flex:1;text-align:center">90</span><span class="grade-A" style="flex:1;text-align:right">A+</span></div>
+        <div class="row"><span style="flex:2">Physics</span><span style="flex:1;text-align:center">100</span><span style="flex:1;text-align:center">80</span><span class="grade-A" style="flex:1;text-align:right">A</span></div>
+        <div class="row"><span style="flex:2">Chemistry</span><span style="flex:1;text-align:center">100</span><span style="flex:1;text-align:center">85</span><span class="grade-A" style="flex:1;text-align:right">A</span></div>
+        <div class="row"><span style="flex:2">Biology</span><span style="flex:1;text-align:center">100</span><span style="flex:1;text-align:center">85</span><span class="grade-A" style="flex:1;text-align:right">A</span></div>
+        <div class="row" style="font-weight:700"><span style="flex:2">Total</span><span style="flex:1;text-align:center">500</span><span style="flex:1;text-align:center;color:var(--blue)">425</span><span class="grade-A" style="flex:1;text-align:right">A</span></div>
+      </div>
+      <button class="btn" onclick="toast('Result download is not connected yet')">Download Result (PDF)</button>
+      <button class="card" style="text-align:left;border:none;cursor:pointer" onclick="go('subject')"><strong>View Mathematics details &rarr;</strong></button>
+    </div>
+    <nav class="nav">
+      <button onclick="go('home')"><span class="ic">&#127968;</span>Home</button>
+      <button class="on" onclick="go('results')"><span class="ic">&#128202;</span>Results</button>
+      <button onclick="go('attendance')"><span class="ic">&#128197;</span>Attendance</button>
+      <button onclick="go('profile')"><span class="ic">&#128100;</span>Profile</button>
+    </nav>
+  </section>
+
+  <!-- 4. ATTENDANCE -->
+  <section class="screen" id="s-attendance">
+    <div class="topbar"><button class="back" onclick="go('home')">&larr;</button><h2>Attendance</h2><span></span></div>
+    <div class="content">
+      <div class="tabs"><button class="on" onclick="tab(this,'att-ov')">Overview</button><button onclick="tab(this,'att-det');go('details')">Details</button></div>
+      <div class="ring" style="--p:95%"><div><b>95%</b><br><span style="font-size:12px;color:var(--muted)">Present</span></div></div>
+      <div class="legend">
+        <div><span class="dot" style="background:var(--green)"></span>Present<br><b>95%</b> (114 Days)</div>
+        <div><span class="dot" style="background:var(--red)"></span>Absent<br><b>5%</b> (6 Days)</div>
+        <div><span class="dot" style="background:var(--amber)"></span>Leave<br><b>0%</b> (0 Days)</div>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-around;text-align:center">
+        <div><div style="font-size:12px;color:var(--muted)">Total Days</div><b style="font-size:18px">120</b></div>
+        <div><div style="font-size:12px;color:var(--muted)">Present</div><b style="font-size:18px;color:var(--green)">114</b></div>
+        <div><div style="font-size:12px;color:var(--muted)">Absent</div><b style="font-size:18px;color:var(--red)">6</b></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button onclick="go('home')"><span class="ic">&#127968;</span>Home</button>
+      <button onclick="go('results')"><span class="ic">&#128202;</span>Results</button>
+      <button class="on" onclick="go('attendance')"><span class="ic">&#128197;</span>Attendance</button>
+      <button onclick="go('profile')"><span class="ic">&#128100;</span>Profile</button>
+    </nav>
+  </section>
+
+  <!-- 5. SUBJECT DETAILS -->
+  <section class="screen" id="s-subject">
+    <div class="topbar"><button class="back" onclick="go('results')">&larr;</button><h2>Mathematics</h2><span></span></div>
+    <div class="content">
+      <div class="card" style="text-align:center">
+        <div style="text-align:left"><strong>Mid Term Examination 2024</strong><div style="font-size:12px;color:var(--muted)">Subject: Mathematics &middot; Date: 15 May 2024</div></div>
+        <div class="ring" style="--p:90%;width:140px;height:140px"><div><b>90</b><br><span style="font-size:12px;color:var(--muted)">out of 100</span></div></div>
+        <div>Grade: <b class="grade-A">A+</b></div>
+      </div>
+      <div class="card">
+        <strong>Mark Breakdown</strong>
+        <div class="row"><span>Section A</span><span>30 / 30</span></div>
+        <div class="row"><span>Section B</span><span>25 / 30</span></div>
+        <div class="row"><span>Section C</span><span>20 / 20</span></div>
+        <div class="row"><span>Section D</span><span>15 / 20</span></div>
+      </div>
+      <div class="card"><strong>Teacher Comments</strong><p style="margin-top:8px;font-size:13px;color:var(--green)">Excellent performance. Keep it up!</p></div>
+    </div>
+  </section>
+
+  <!-- 6. ATTENDANCE CALENDAR -->
+  <section class="screen" id="s-details">
+    <div class="topbar"><button class="back" onclick="go('attendance')">&larr;</button><h2>May 2024</h2><span></span></div>
+    <div class="content">
+      <div class="card">
+        <div class="cal">
+          <div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div><div class="h">Sat</div>
+          <div></div><div></div><div></div><div class="off" style="color:#1f2937">1</div><div class="d p">2</div><div class="d p">3</div><div>4</div>
+          <div>5</div><div>6</div><div class="d p">7</div><div class="d p">8</div><div class="d p">9</div><div class="d p">10</div><div>11</div>
+          <div>12</div><div class="d p">13</div><div class="d p">14</div><div class="d a">15</div><div class="d p">16</div><div class="d p">17</div><div>18</div>
+          <div>19</div><div class="d p">20</div><div class="d p">21</div><div class="d p">22</div><div class="d p">23</div><div class="d p">24</div><div>25</div>
+          <div>26</div><div class="d p">27</div><div class="d p">28</div><div class="d p">29</div><div class="off">30</div><div class="off">31</div><div></div>
+        </div>
+      </div>
+      <div class="card" style="font-size:12px;display:flex;justify-content:space-around">
+        <span><span class="dot" style="background:var(--green)"></span>Present</span><span><span class="dot" style="background:var(--red)"></span>Absent</span><span><span class="dot" style="background:var(--amber)"></span>Leave</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-around;text-align:center">
+        <div><div style="font-size:12px;color:var(--muted)">Present Days</div><b style="font-size:20px;color:var(--green)">22</b></div>
+        <div><div style="font-size:12px;color:var(--muted)">Absent Days</div><b style="font-size:20px;color:var(--red)">2</b></div>
+        <div><div style="font-size:12px;color:var(--muted)">Leave Days</div><b style="font-size:20px;color:var(--amber)">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PROFILE -->
+  <section class="screen" id="s-profile">
+    <div class="topbar"><button class="back" onclick="go('home')">&larr;</button><h2>My Profile</h2><button class="back" onclick="toast('Editing is not available yet')">&#9998;</button></div>
+    <div class="content">
+      <div class="avatar">AM</div>
+      <div style="text-align:center;font-weight:700;font-size:17px">Ahmed Mohamed</div>
+      <div class="card">
+        <div class="row"><span>Student Code</span><b>STD2025001</b></div>
+        <div class="row"><span>Full Name</span><b>Ahmed Mohamed</b></div>
+        <div class="row"><span>Class</span><b>Grade 10 - A</b></div>
+        <div class="row"><span>Date of Birth</span><b>12 Mar 2009</b></div>
+        <div class="row"><span>Phone</span><b>+252 61 1234567</b></div>
+        <div class="row"><span>Email</span><b>ahmed@gmail.com</b></div>
+        <div class="row"><span>Address</span><b>Bosaso, Somalia</b></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button onclick="go('home')"><span class="ic">&#127968;</span>Home</button>
+      <button onclick="go('results')"><span class="ic">&#128202;</span>Results</button>
+      <button onclick="go('attendance')"><span class="ic">&#128197;</span>Attendance</button>
+      <button class="on" onclick="go('profile')"><span class="ic">&#128100;</span>Profile</button>
+    </nav>
+  </section>
+
+  <!-- 8. TEACHER: ENTER MARKS -->
+  <section class="screen" id="s-marks">
+    <div class="topbar"><button class="back" onclick="go('login')">&larr;</button><h2>Enter Marks</h2><span></span></div>
+    <div class="content">
+      <div><label>Select Class</label><select><option>Grade 10 - A</option></select></div>
+      <div><label>Select Exam</label><select><option>Mid Term Examination 2024</option></select></div>
+      <div><label>Select Subject</label><select><option>Mathematics</option></select></div>
+      <strong style="font-size:14px">Students Marks</strong>
+      <div class="card" id="marksList"></div>
+      <button class="btn" onclick="saveMarks()">Save Marks</button>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section class="screen" id="s-admin">
+    <div class="topbar"><button class="back" onclick="go('login')">&larr;</button><h2>Admin Panel</h2><span></span></div>
+    <div class="content">
+      <div class="adm-tabs">
+        <button class="on" onclick="admTab('students',this)">Students</button>
+        <button onclick="admTab('attend',this)">Attendance</button>
+        <button onclick="admTab('marks',this)">Results</button>
+      </div>
+
+      <div class="pane on" id="p-students">
+        <div class="card">
+          <strong>Add New Student</strong>
+          <div class="fld" style="margin-top:10px"><label>Full Name</label><input id="n-name" placeholder="e.g. Fadumo Ali"></div>
+          <div class="fld" style="margin-top:8px"><label>Student Code</label><input id="n-code" placeholder="e.g. STD2025005"></div>
+          <div class="fld" style="margin-top:8px"><label>Class</label><select id="n-class"><option>Grade 10 - A</option><option>Grade 10 - B</option><option>Grade 11 - A</option></select></div>
+          <div class="fld" style="margin-top:8px"><label>Date of Birth</label><input id="n-dob" type="date"></div>
+          <div class="fld" style="margin-top:8px"><label>Phone</label><input id="n-phone" placeholder="+252 ..."></div>
+          <div class="fld" style="margin-top:8px"><label>Address</label><input id="n-addr" placeholder="e.g. Bosaso, Somalia"></div>
+          <div class="err" id="addErr" style="margin-top:6px"></div>
+          <button class="btn" style="margin-top:10px" onclick="addStudent()">Add Student</button>
+        </div>
+        <div class="card"><strong>All Students</strong><div id="stuList" style="margin-top:6px"></div></div>
+      </div>
+
+      <div class="pane" id="p-attend">
+        <div class="card">
+          <div class="fld"><label>Class</label><select id="a-class"><option>Grade 10 - A</option></select></div>
+          <div class="fld" style="margin-top:8px"><label>Date</label><input id="a-date" type="date"></div>
+        </div>
+        <div class="card"><strong>Mark Attendance</strong><div id="attList" style="margin-top:6px"></div></div>
+        <button class="btn" onclick="saveAttendance()">Save Attendance</button>
+      </div>
+
+      <div class="pane" id="p-marks">
+        <div class="card">
+          <div class="fld"><label>Exam</label><select><option>Mid Term Examination 2024</option></select></div>
+          <div class="fld" style="margin-top:8px"><label>Subject</label><select><option>Mathematics</option></select></div>
+        </div>
+        <div class="card"><strong>Enter Marks</strong><div id="admMarks" style="margin-top:6px"></div></div>
+        <button class="btn" onclick="saveAdminMarks()">Save Results</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const students = [
+  { code: "STD2025001", name: "Ahmed Mohamed", mark: 90 },
+  { code: "STD2025002", name: "Ayan Ali", mark: 85 },
+  { code: "STD2025003", name: "Hassan Abdullahi", mark: 78 },
+  { code: "STD2025004", name: "Maryan Yusuf", mark: 92 }
+];
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("s-" + id).classList.add("active");
+  document.querySelector(".phone").scrollTop = 0;
+}
+const map = { admin: "admin", login: "login", home: "home", results: "results", attendance: "attendance", subject: "subject", details: "details", profile: "profile", marks: "marks" };
+function go(name) {
+  if (name === "marks") renderMarks();
+  show(map[name] || name);
+}
+function tab(btn, _) {
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+}
+function login() {
+  const code = document.getElementById("code").value.trim();
+  const pass = document.getElementById("pass").value;
+  const err = document.getElementById("loginErr");
+  if (!code || !pass) { err.textContent = "Please enter your student code and password."; return; }
+  err.textContent = "";
+  if (code.toUpperCase() === "ADMIN") { go("admin"); return; }
+  go("home");
+}
+function renderMarks() {
+  const list = document.getElementById("marksList");
+  list.innerHTML = students.map((s, i) => `
+    <div class="row">
+      <div><b>${i + 1}.</b> ${s.name}<div style="font-size:11px;color:var(--muted)">${s.code}</div></div>
+      <div style="display:flex;align-items:center;gap:4px"><input class="mark-input" type="number" min="0" max="100" value="${s.mark}" data-i="${i}"> / 100</div>
+    </div>`).join("");
+}
+function saveMarks() {
+  document.querySelectorAll("#marksList input").forEach(inp => {
+    const v = Math.max(0, Math.min(100, Number(inp.value) || 0));
+    students[Number(inp.dataset.i)].mark = v;
+  });
+  toast("Marks saved");
+}
+let tt;
+function toast(msg) {
+  let t = document.querySelector(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; document.querySelector(".phone").appendChild(t); }
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(tt); tt = setTimeout(() => t.style.display = "none", 1800);
+}
+
+const attendance = {};
+function admTab(name, btn) {
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  document.querySelectorAll(".pane").forEach(p => p.classList.remove("on"));
+  document.getElementById("p-" + name).classList.add("on");
+  if (name === "students") renderStudents();
+  if (name === "attend") renderAttendance();
+  if (name === "marks") renderAdminMarks();
+}
+function go2(n) { go(n); }
+function renderStudents() {
+  document.getElementById("stuList").innerHTML = students.map(s =>
+    `<div class="stu"><div>${s.name}<small>${s.code} &middot; ${s.cls || "Grade 10 - A"}</small></div><span style="color:var(--blue);font-weight:600">${s.mark}</span></div>`).join("")
+    || "<small>No students yet</small>";
+}
+function addStudent() {
+  const name = document.getElementById("n-name").value.trim();
+  const code = document.getElementById("n-code").value.trim().toUpperCase();
+  const err = document.getElementById("addErr");
+  if (!name || !code) { err.textContent = "Name and student code are required."; return; }
+  if (students.some(s => s.code === code)) { err.textContent = "This student code already exists."; return; }
+  students.push({ code, name, mark: 0, cls: document.getElementById("n-class").value });
+  ["n-name","n-code","n-dob","n-phone","n-addr"].forEach(id => document.getElementById(id).value = "");
+  err.textContent = "";
+  renderStudents();
+  toast("Student added: " + name);
+}
+function renderAttendance() {
+  if (!document.getElementById("a-date").value) document.getElementById("a-date").valueAsDate = new Date();
+  document.getElementById("attList").innerHTML = students.map((s, i) => {
+    const cur = attendance[s.code] || "P";
+    const b = (k, label, cls) => `<button class="${cur === k ? cls : ""}" onclick="setAtt('${s.code}','${k}')">${label}</button>`;
+    return `<div class="stu"><div>${s.name}</div><div class="seg">${b("P","P","sel-p")}${b("A","A","sel-a")}${b("L","L","sel-l")}</div></div>`;
+  }).join("");
+}
+function setAtt(code, k) { attendance[code] = k; renderAttendance(); }
+function saveAttendance() {
+  const date = document.getElementById("a-date").value || "today";
+  const present = students.filter(s => (attendance[s.code] || "P") === "P").length;
+  toast("Attendance saved for " + date + ": " + present + "/" + students.length + " present");
+}
+function renderAdminMarks() {
+  document.getElementById("admMarks").innerHTML = students.map((s, i) => `
+    <div class="stu"><div>${s.name}<small>${s.code}</small></div>
+    <div style="display:flex;align-items:center;gap:4px"><input class="mark-input" type="number" min="0" max="100" value="${s.mark}" data-a="${i}"> / 100</div></div>`).join("")
+    || "<small>No students yet</small>";
+}
+function saveAdminMarks() {
+  document.querySelectorAll("#admMarks input").forEach(inp => {
+    students[Number(inp.dataset.a)].mark = Math.max(0, Math.min(100, Number(inp.value) || 0));
+  });
+  toast("Results saved");
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
+</script>
+</body>
+</html>
